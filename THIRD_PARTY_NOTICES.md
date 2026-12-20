@@ -13,4 +13,4 @@
 
 稳定前缀策略借鉴公开的 WhisperStreaming / LocalAgreement 思路：https://github.com/ufal/whisper_streaming 。该方法不宣称由本队首创；本工程使用自己的流式状态与提交实现。
 
-当前项目代码许可仍未选定，见 LICENSE_STATUS.md。此表是来源清单，不构成对第三方权重、训练语料或任意商业用途的额外授权。
+本项目自身源码基于 **GNU GPLv3** 开源（见 [LICENSE](LICENSE) 与 [LICENSE_STATUS.md](LICENSE_STATUS.md)）。此表为第三方组件来源清单，不构成对第三方权重、训练语料或任意商业用途的额外授权。

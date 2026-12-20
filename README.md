@@ -2,7 +2,7 @@
 
 面向中文单人演讲的本地原型：麦克风或 WAV 输入，逐段识别中文、生成英文翻译和英文语音，支持对应片段回听与结果保存。
 
-**当前状态：已公开展示（发布候选工程）。队友已原则上同意项目公开，队员署名与账号核验状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)；项目正式开源许可证与第三方（含 GPLv3 Piper TTS）兼容性仍待权利人确认，见 [LICENSE_STATUS.md](LICENSE_STATUS.md)。** 在选定正式 `LICENSE` 前，本仓库暂不额外授予任意再分发或商业使用许可。
+**当前状态：已公开开源（GNU GPLv3）。** 本项目代码由进点双子星队发布，采用与 `piper-tts` 兼容的 **GNU General Public License v3.0**（详见 [LICENSE](LICENSE)）；团队署名状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)，第三方模型权重与音色数据仍各自适用其上游许可（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [LICENSE_STATUS.md](LICENSE_STATUS.md)）。
 
 ## 版本关系
 
@@ -120,4 +120,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 项目团队：进点双子星队。当前已确认的分工与其余成员署名状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
 
-本工程已在 [Waysyou/JDXZX-SimulAgent](https://github.com/Waysyou/JDXZX-SimulAgent) 公开展示。正式确立开源许可证与完成全量验证前，请参考 [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [LICENSE_STATUS.md](LICENSE_STATUS.md)（尤其注意 `piper-tts` 为 GPLv3 许可）。暂不提供官方比赛数据或结果的公开下载链接。
+本工程已在 [Waysyou/JDXZX-SimulAgent](https://github.com/Waysyou/JDXZX-SimulAgent) 公开开源（**GNU GPLv3**，见 [LICENSE](LICENSE)）。模型权重与音色数据需由使用者按 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [docs/MODELS.md](docs/MODELS.md) 自行准备并遵循对应条款；其余发布维护核对项见 [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md)。暂不提供官方比赛数据或结果的公开下载链接。
