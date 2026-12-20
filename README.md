@@ -2,7 +2,7 @@
 
 面向中文单人演讲的本地原型：麦克风或 WAV 输入，逐段识别中文、生成英文翻译和英文语音，支持对应片段回听与结果保存。
 
-**当前状态：发布候选工程，按 Waysyou 的要求先作为私有仓库保存，尚未公开发布。队友已同意项目公开，队员署名与账号核验状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)；公开范围与项目代码许可证仍待确认。** 这不是一个已经获得任意使用授权的开源发行版，见 [LICENSE_STATUS.md](LICENSE_STATUS.md)。
+**当前状态：已公开展示（发布候选工程）。队友已原则上同意项目公开，队员署名与账号核验状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)；项目正式开源许可证与第三方（含 GPLv3 Piper TTS）兼容性仍待权利人确认，见 [LICENSE_STATUS.md](LICENSE_STATUS.md)。** 在选定正式 `LICENSE` 前，本仓库暂不额外授予任意再分发或商业使用许可。
 
 ## 版本关系
 
@@ -81,9 +81,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 此模式可以展示界面与缺失模型状态，不能进行真实同传。正常退出按一次 `Ctrl+C`。
 
+## 目录与架构概览
+
+- `run_local.py`：统一本地启动与环境/模型检查入口（`--check` / `--ui-only`）。
+- `app.py`：Gradio 主界面与实时流式 ASR → 稳定前缀 → 翻译 → Piper TTS 调度控制。
+- `v4_server.py` / `web/`：V4 接入层 FastAPI 服务与本地前端页面。
+- `src/`：核心流水线模块（音频块读取、流式识别、文本稳定、文件流水线、Piper TTS 懒加载封装等）。
+- `tests/`：单元与接口测试（部分测试依赖 `requirements.txt` 中的第三方包，见下方说明）。
+
 ## 测试
 
-无需加载权重的单元测试：
+> **依赖说明**：以下测试均不加载模型权重，但部分测试模块会导入 `opencc`、`numpy`、`soundfile`、`gradio`、`fastapi` 等第三方包（如 `test_text_stabilizer.py` 依赖 `opencc-python-reimplemented`、`test_file_pipeline.py` 依赖 `numpy`/`soundfile`），请先按上文安装完 `.venv` 和 `requirements.txt` 后再运行。
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
@@ -112,4 +120,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 项目团队：进点双子星队。当前已确认的分工与其余成员署名状态见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
 
-本候选工程已保存到 [Waysyou/JDXZX-SimulAgent](https://github.com/Waysyou/JDXZX-SimulAgent) 私有仓库，尚未公开发布。真正公开前，请完成 [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 并确认正式许可证。暂不提供官方比赛数据或结果的公开下载链接。
+本工程已在 [Waysyou/JDXZX-SimulAgent](https://github.com/Waysyou/JDXZX-SimulAgent) 公开展示。正式确立开源许可证与完成全量验证前，请参考 [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [LICENSE_STATUS.md](LICENSE_STATUS.md)（尤其注意 `piper-tts` 为 GPLv3 许可）。暂不提供官方比赛数据或结果的公开下载链接。
