@@ -85,7 +85,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 - `run_local.py`：统一本地启动与环境/模型检查入口（`--check` / `--ui-only`）。
 - `app.py`：Gradio 主界面与实时流式 ASR → 稳定前缀 → 翻译 → Piper TTS 调度控制。
-- `v4_server.py` / `web/`：V4 接入层 FastAPI 服务与本地前端页面。
+- `v4_server.py` / `ui_connected_v4/`：V4 接入层 FastAPI 服务与本地前端页面。
 - `src/`：核心流水线模块（音频块读取、流式识别、文本稳定、文件流水线、Piper TTS 懒加载封装等）。
 - `tests/`：单元与接口测试（部分测试依赖 `requirements.txt` 中的第三方包，见下方说明）。
 
