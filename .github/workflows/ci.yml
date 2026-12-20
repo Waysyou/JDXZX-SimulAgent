@@ -1,0 +1,41 @@
+name: Syntax & Launcher Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Python syntax check
+        run: python -X utf8 -B -m compileall -q -f app.py v4_server.py run_local.py src scripts tests
+      - name: JSON syntax check
+        run: |
+          python -X utf8 -B - <<'PY'
+          import json, pathlib, sys
+          errors = []
+          for path in sorted(pathlib.Path(".").rglob("*.json")):
+              if any(part.startswith(".") for part in path.parts):
+                  continue
+              try:
+                  json.loads(path.read_text(encoding="utf-8-sig"))
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("JSON OK")
+          PY
+      - name: Stdlib launcher unit tests
+        run: python -X utf8 -B -m unittest tests/test_public_launcher.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Frontend JS syntax check
+        run: for f in ui_connected_v4/*.js; do node --check "$f"; done
